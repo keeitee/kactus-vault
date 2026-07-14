@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Kactus — Desert Grown{% endblock %}</title>
+    <link rel="stylesheet" href="/static/fonts.css">
+    <style>
+        :root {
+            --agave:      #17322a;
+            --agave-soft: #2f5244;
+            --sand:       #f2e9d8;
+            --sand-deep:  #e7d9bd;
+            --paper:      #fdf9f0;
+            --clay:       #c8663f;
+            --clay-dark:  #a34f2e;
+            --bloom:      #c6417a;
+            --sage:       #83997f;
+            --sage-dim:   #9fae97;
+            --line:       #ddceac;
+            --line-soft:  #e8dcc2;
+            --muted:      #8a7d63;
+            --shadow:     18, 45, 37;
+            --display: 'Fraunces', Georgia, serif;
+            --body: 'Outfit', system-ui, sans-serif;
+            --mono: ui-monospace, 'SF Mono', 'Cascadia Code', monospace;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: var(--body);
+            background: var(--sand);
+            color: var(--agave);
+            line-height: 1.6;
+            font-size: 16px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            -webkit-font-smoothing: antialiased;
+        }
+        ::selection { background: var(--bloom); color: var(--paper); }
+
+        .spine-rule {
+            height: 1px;
+            background-image: repeating-linear-gradient(90deg, var(--line) 0, var(--line) 1px, transparent 1px, transparent 7px);
+            border: none; margin: 0;
+        }
+
+        /* ─── header with subtle botanical dot texture ─── */
+        header.site {
+            position: relative;
+            background: var(--agave);
+            color: var(--sand);
+            padding: 1.5rem 2rem;
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            overflow: hidden;
+        }
+        header.site::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background-image: radial-gradient(rgba(131,153,127,0.18) 1px, transparent 1px);
+            background-size: 18px 18px;
+            opacity: 0.5;
+            pointer-events: none;
+        }
+        header.site .brand {
+            position: relative;
+            font-family: var(--display);
+            font-weight: 900;
+            font-size: 1.8rem;
+            letter-spacing: -0.02em;
+            color: var(--sand);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.55rem;
+            z-index: 1;
+        }
+        header.site .brand .mark {
+            display: inline-block;
+            width: 0.5rem; height: 1.5rem;
+            background: var(--bloom);
+            border-radius: 3px 3px 0 0;
+            transform: translateY(3px);
+            box-shadow: 0 0 12px rgba(198,65,122,0.5);
+        }
+        header.site .tagline {
+            position: relative; z-index: 1;
+            font-size: 0.78rem;
+            color: var(--sage-dim);
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+        }
+        header.site .site-nav {
+            position: relative; z-index: 1;
+            display: flex; align-items: center; gap: 1.5rem;
+        }
+        header.site .site-nav a {
+            color: var(--sand);
+            font-size: 0.9rem;
+            font-weight: 500;
+            letter-spacing: 0.01em;
+        }
+        header.site .site-nav a:hover { color: var(--bloom); }
+        header.site .site-nav .cart-link { display: inline-flex; align-items: center; gap: 0.35rem; }
+        header.site .site-nav .cart-badge {
+            display: inline-flex; align-items: center; justify-content: center;
+            min-width: 1.2rem; height: 1.2rem; padding: 0 0.35rem;
+            background: var(--bloom); color: var(--paper);
+            border-radius: 10px; font-size: 0.72rem; font-weight: 600;
+        }
+
+        main {
+            max-width: 960px; width: 100%;
+            margin: 0 auto;
+            padding: 3rem 1.5rem 4.5rem;
+            flex: 1;
+        }
+
+        h1, h2, h3 { font-family: var(--display); font-weight: 600; letter-spacing: -0.015em; line-height: 1.12; }
+        h1 { font-size: 2.6rem; }
+        h2 { font-size: 1.65rem; }
+
+        .eyebrow {
+            font-size: 0.72rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--clay);
+            font-weight: 600;
+            margin-bottom: 0.55rem;
+        }
+
+        .card {
+            background: var(--paper);
+            border: 1px solid var(--line-soft);
+            border-radius: 14px;
+            padding: 1.85rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 1px 2px rgba(var(--shadow),0.04), 0 8px 24px -12px rgba(var(--shadow),0.12);
+        }
+
+        table { width: 100%; border-collapse: collapse; }
+        thead th {
+            font-family: var(--body);
+            font-weight: 600;
+            font-size: 0.7rem;
+            letter-spacing: 0.11em;
+            text-transform: uppercase;
+            color: var(--muted);
+            text-align: left;
+            padding: 0.8rem 1rem;
+            border-bottom: 2px solid var(--line);
+        }
+        tbody td { padding: 0.95rem 1rem; border-bottom: 1px solid var(--line-soft); font-size: 0.95rem; }
+        tbody tr:last-child td { border-bottom: none; }
+        tbody tr { transition: background 0.14s ease; }
+        tbody tr:hover { background: var(--sand-deep); }
+
+        a { color: var(--clay-dark); text-decoration: none; font-weight: 500; transition: color 0.14s ease; }
+        a:hover { color: var(--bloom); }
+
+        .btn {
+            display: inline-flex; align-items: center; gap: 0.5rem;
+            font-family: var(--body); font-weight: 500; font-size: 0.95rem;
+            padding: 0.7rem 1.5rem;
+            border-radius: 9px; border: none; cursor: pointer;
+            transition: transform 0.12s ease, background 0.16s ease, box-shadow 0.16s ease;
+        }
+        .btn-primary { background: var(--clay); color: var(--paper); box-shadow: 0 2px 8px -2px rgba(200,102,63,0.5); }
+        .btn-primary:hover { background: var(--clay-dark); transform: translateY(-2px); color: var(--paper); box-shadow: 0 6px 16px -4px rgba(200,102,63,0.55); }
+        .btn-ghost { background: transparent; color: var(--agave); border: 1px solid var(--line); }
+        .btn-ghost:hover { border-color: var(--clay); color: var(--clay-dark); transform: translateY(-1px); }
+
+        label.field-label {
+            display: block;
+            font-size: 0.74rem; font-weight: 600;
+            letter-spacing: 0.06em; text-transform: uppercase;
+            color: var(--muted); margin-bottom: 0.45rem;
+        }
+        input[type="text"], input[type="password"] {
+            width: 100%; font-family: var(--body); font-size: 0.95rem;
+            padding: 0.75rem 0.95rem;
+            background: var(--sand);
+            border: 1px solid var(--line);
+            border-radius: 9px; color: var(--agave); outline: none;
+            transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+        }
+        input:focus { border-color: var(--clay); background: var(--paper); box-shadow: 0 0 0 3px rgba(200,102,63,0.13); }
+        input::placeholder { color: var(--muted); }
+
+        .mono { font-family: var(--mono); font-size: 0.85rem; }
+        .data-block {
+            font-family: var(--mono);
+            background: var(--agave);
+            color: #9fe6a8;
+            padding: 1.1rem 1.2rem;
+            border-radius: 10px;
+            font-size: 0.82rem;
+            white-space: pre-wrap; word-break: break-all; line-height: 1.75;
+            box-shadow: inset 0 1px 3px rgba(0,0,0,0.3);
+        }
+
+        footer.site {
+            position: relative;
+            background: var(--agave);
+            color: var(--sage);
+            text-align: center;
+            padding: 1.6rem;
+            font-size: 0.8rem;
+            letter-spacing: 0.05em;
+        }
+        footer.site .bloom-dot { color: var(--bloom); }
+
+        @media (max-width: 600px) {
+            h1 { font-size: 2rem; }
+            main { padding: 2rem 1.15rem 3rem; }
+            header.site { padding: 1.2rem 1.25rem; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            * { transition: none !important; scroll-behavior: auto !important; }
+        }
+        {% block extra_css %}{% endblock %}
+    </style>
+</head>
+<body>
+    <header class="site">
+        <a href="/" class="brand"><span class="mark"></span>The Kactus Shop</a>
+        {% if show_nav|default(false) %}
+        <nav class="site-nav">
+            <a href="/">Dashboard</a>
+            <a href="/shop">Shop</a>
+            <a href="/orders">Orders</a>
+            <a href="/cart" class="cart-link">Cart{% if cart_count and cart_count > 0 %}<span class="cart-badge">{{ cart_count }}</span>{% endif %}</a>
+        </nav>
+        {% else %}
+        <span class="tagline">Desert grown · shipped nationwide</span>
+        {% endif %}
+    </header>
+    <hr class="spine-rule">
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+    <hr class="spine-rule">
+    <footer class="site">
+        Kactus Nursery Co. <span class="bloom-dot">&#10022;</span> every needle has a point
+    </footer>
+</body>
+</html>

@@ -1,0 +1,110 @@
+{% extends "base.html" %}
+
+{% block title %}Greenhouse Control — Kactus{% endblock %}
+
+{% block extra_css %}
+        .gh-head { margin-bottom: 1.75rem; }
+        .gh-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            background: var(--agave-soft);
+            color: var(--sand);
+            font-size: 0.66rem;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            font-weight: 600;
+            padding: 0.3rem 0.7rem;
+            border-radius: 20px;
+            margin-bottom: 0.9rem;
+        }
+        .gh-badge::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--sage); }
+        .flag-card {
+            background: var(--agave);
+            border: none;
+            color: var(--sand);
+            position: relative;
+            overflow: hidden;
+        }
+        .flag-card::after {
+            content: "";
+            position: absolute;
+            top: -40%; right: -10%;
+            width: 240px; height: 240px;
+            background: radial-gradient(circle, rgba(198,65,122,0.18), transparent 70%);
+            pointer-events: none;
+        }
+        .flag-card .flag-label {
+            font-size: 0.68rem;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--sage);
+            margin-bottom: 0.7rem;
+        }
+        .flag-value {
+            font-family: ui-monospace, 'SF Mono', monospace;
+            color: #9fe6ad;
+            font-size: 1.08rem;
+            word-break: break-all;
+            position: relative;
+        }
+        .tool-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 0.5rem; }
+        .tool-card {
+            display: block;
+            background: var(--paper);
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            padding: 1.35rem;
+            transition: border-color 0.15s ease, transform 0.12s ease, box-shadow 0.15s ease;
+            color: var(--agave);
+        }
+        .tool-card:hover { border-color: var(--clay); transform: translateY(-2px); color: var(--agave); box-shadow: 0 10px 26px -16px var(--shadow); }
+        .tool-card .tc-beta { font-size: 0.62rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--clay); font-weight: 700; }
+        .tool-card .tc-name { font-family: var(--display); font-weight: 600; font-size: 1.15rem; margin: 0.3rem 0; }
+        .tool-card .tc-desc { font-size: 0.86rem; color: var(--muted); }
+        .internal-note {
+            font-size: 0.86rem;
+            color: var(--muted);
+            border-top: 1px dashed var(--line);
+            padding-top: 1.1rem;
+            margin-top: 1.75rem;
+        }
+        @media (max-width: 560px) { .tool-grid { grid-template-columns: 1fr; } }
+{% endblock %}
+
+{% block content %}
+<div class="gh-head">
+    <span class="gh-badge">Staff · Greenhouse control</span>
+    <h1>Greenhouse Control</h1>
+    <p style="color: var(--muted); margin-top: 0.5rem;">Signed in as <strong>{{ user }}</strong> — full nursery operations access.</p>
+</div>
+
+<!-- {{ flag_piece }} -->
+
+<div class="card">
+    <div class="flag-label" style="font-size:0.7rem; letter-spacing:0.14em; text-transform:uppercase; color:var(--muted); margin-bottom:0.6rem;">Access confirmed</div>
+    <p style="margin:0;">Welcome to Greenhouse Control. From here you can reach the nursery's
+    internal tools. Some are still in beta — watch what you trust them with.</p>
+</div>
+
+<h2 style="font-size: 1.15rem; margin: 1.9rem 0 0.6rem;">Internal tools</h2>
+<div class="tool-grid">
+    <a href="/search" class="tool-card">
+        <div class="tc-beta">Beta</div>
+        <div class="tc-name">Backup Search</div>
+        <div class="tc-desc">Query the legacy backup archive by label.</div>
+    </a>
+    <a href="/report" class="tool-card">
+        <div class="tc-beta">Beta</div>
+        <div class="tc-name">Supplier Report</div>
+        <div class="tc-desc">Pull partner feed data into a report.</div>
+    </a>
+</div>
+
+<div class="internal-note">
+    <strong>Internal note:</strong> backup search is still in beta — we wouldn't
+    recommend trusting it with anything sensitive until it's had a proper security review.
+</div>
+
+<!-- have you heard of xortool? -->
+{% endblock %}

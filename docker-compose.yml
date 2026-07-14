@@ -1,0 +1,18 @@
+# The Kactus Vault — deployment
+#
+# A single container runs BOTH the storefront (port 5001, published to
+# players) and the internal key service (port 3500, bound to localhost
+# INSIDE the container and never published to the host).
+#
+# This is what makes Stage 4's SSRF meaningful: from the host or the
+# internet, localhost:3500 is unreachable. Only server-side code running
+# inside the container — i.e. the /report SSRF vector — can reach
+# http://localhost:3500. Players discover it exactly as the in-challenge
+# hints describe (scan localhost ports through /report).
+
+services:
+  kactus:
+    build: .
+    ports:
+      - "5001:5001"     # storefront — the only thing players can reach
+    restart: unless-stopped

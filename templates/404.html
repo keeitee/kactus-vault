@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+
+{% block title %}Not Found — Kactus{% endblock %}
+
+{% block extra_css %}
+        .nf { text-align: center; padding: 3rem 1rem; }
+        .nf .big { font-family: var(--display); font-weight: 900; font-size: 4.5rem; color: var(--clay); line-height: 1; }
+        .nf h2 { margin: 0.75rem 0 0.5rem; }
+        .nf p { color: var(--muted); margin-bottom: 1.5rem; }
+{% endblock %}
+
+{% block content %}
+<div class="nf">
+    <div class="big">404</div>
+    <h2>Gone to seed</h2>
+    <p>This page doesn't exist, or it withered before we could dig it up.</p>
+    <a href="{{ url_for('dashboard') }}" class="btn btn-primary">Back to your orders</a>
+</div>
+{% endblock %}

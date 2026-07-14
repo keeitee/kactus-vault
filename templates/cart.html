@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% set show_nav = true %}
+{% block title %}Cart — The Kactus Shop{% endblock %}
+
+{% block extra_css %}
+        .cart-head { margin-bottom: 1.5rem; }
+        .cart-row { display: flex; align-items: center; gap: 1rem; padding: 1rem 0; border-bottom: 1px solid var(--line-soft); }
+        .cart-row:last-of-type { border-bottom: none; }
+        .cart-row .ci-thumb {
+            width: 60px; height: 60px; border-radius: 10px; flex-shrink: 0;
+            display: flex; align-items: center; justify-content: center; font-size: 2rem;
+            background: linear-gradient(160deg, var(--sand-deep), var(--sand));
+        }
+        .cart-row .ci-name { font-family: var(--display); font-weight: 600; font-size: 1.05rem; }
+        .cart-row .ci-qty { color: var(--muted); font-size: 0.9rem; }
+        .cart-row .ci-mid { flex: 1; }
+        .cart-row .ci-line { font-weight: 600; font-variant-numeric: tabular-nums; }
+        .cart-row form { display: inline; }
+        .cart-row .rm { background: none; border: none; color: var(--muted); cursor: pointer; font-size: 0.82rem; font-family: var(--body); margin-left: 0.75rem; }
+        .cart-row .rm:hover { color: var(--bloom); }
+        .cart-foot { display: flex; align-items: center; justify-content: space-between; margin-top: 1.5rem; }
+        .cart-total { font-family: var(--display); font-weight: 600; font-size: 1.5rem; }
+        .cart-empty { text-align: center; padding: 3rem 1rem; }
+        .cart-empty .big { font-size: 3rem; margin-bottom: 0.5rem; }
+        .cart-empty p { color: var(--muted); margin-bottom: 1.5rem; }
+{% endblock %}
+
+{% block content %}
+<div class="cart-head">
+    <div class="eyebrow">Your cart</div>
+    <h1>Cart</h1>
+</div>
+
+{% if cart_items %}
+<div class="card">
+    {% for item in cart_items %}
+    <div class="cart-row">
+        <div class="ci-thumb">{{ item.product.emoji }}</div>
+        <div class="ci-mid">
+            <div class="ci-name">{{ item.product.name }}</div>
+            <div class="ci-qty">Qty {{ item.qty }} &middot; ${{ "%.2f"|format(item.product.price) }} each</div>
+        </div>
+        <div class="ci-line">${{ "%.2f"|format(item.line_total) }}</div>
+        <form method="post" action="/cart/remove/{{ item.product.id }}">
+            <button type="submit" class="rm">Remove</button>
+        </form>
+    </div>
+    {% endfor %}
+
+    <div class="cart-foot">
+        <a href="/shop" class="btn btn-ghost">Keep shopping</a>
+        <div style="display:flex; align-items:center; gap:1.5rem;">
+            <span class="cart-total">${{ "%.2f"|format(total) }}</span>
+            <form method="post" action="/checkout">
+                <button type="submit" class="btn btn-primary">Checkout</button>
+            </form>
+        </div>
+    </div>
+</div>
+{% else %}
+<div class="card cart-empty">
+    <div class="big">🛒</div>
+    <p>Your cart is empty. The desert awaits.</p>
+    <a href="/shop" class="btn btn-primary">Browse the collection</a>
+</div>
+{% endif %}
+{% endblock %}

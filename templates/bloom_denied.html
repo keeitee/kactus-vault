@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block title %}Access Denied — Kactus{% endblock %}
+
+{% block extra_css %}
+        .denied { text-align: center; padding: 3rem 1rem; max-width: 30rem; margin: 0 auto; }
+        .denied .lock { font-size: 2.5rem; margin-bottom: 0.5rem; }
+        .denied h1 { margin-bottom: 0.75rem; }
+        .denied .reason {
+            color: var(--muted);
+            background: var(--paper);
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            padding: 0.9rem 1.1rem;
+            margin-bottom: 1.5rem;
+            font-size: 0.95rem;
+        }
+{% endblock %}
+
+{% block content %}
+<div class="denied">
+    <div class="lock">&#128274;</div>
+    <h1>Restricted area</h1>
+    <div class="reason">{{ reason }}</div>
+    <a href="/" class="btn btn-ghost">Back to safety</a>
+</div>
+{% endblock %}

@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% set show_nav = true %}
+{% block title %}Order Confirmed — The Kactus Shop{% endblock %}
+
+{% block extra_css %}
+        .confirm { text-align: center; padding: 3rem 1rem; max-width: 32rem; margin: 0 auto; }
+        .confirm .check {
+            width: 72px; height: 72px; border-radius: 50%;
+            background: var(--agave); color: #9fe6a8;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 2.2rem; margin: 0 auto 1.25rem;
+        }
+        .confirm h1 { margin-bottom: 0.6rem; }
+        .confirm p { color: var(--muted); margin-bottom: 1.75rem; }
+        .confirm .order-ref { margin-top: -1rem; margin-bottom: 1.75rem; font-size: 0.9rem; }
+        .confirm .order-ref a { font-weight: 600; }
+{% endblock %}
+
+{% block content %}
+<div class="confirm">
+    <div class="check">&#10003;</div>
+    <h1>Thank you{% if current_user %}, {{ current_user }}{% endif %}!</h1>
+    <p>Your order is confirmed. We'll pack your plants bare-root and send tracking details to your account shortly.</p>
+    {% if order_id %}
+    <p class="order-ref">Order reference: <a href="/invoice/{{ order_id }}" class="mono">#{{ order_id }}</a></p>
+    {% endif %}
+    <a href="/shop" class="btn btn-primary">Continue shopping</a>
+</div>
+{% endblock %}

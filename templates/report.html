@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block title %}Supplier Report — Kactus{% endblock %}
+
+{% block extra_css %}
+        .report-head { margin-bottom: 1.5rem; }
+        .beta-note { font-size: 0.85rem; color: var(--muted); margin-top: 0.5rem; }
+        .form-group { margin-bottom: 1.1rem; }
+        .fetch-error {
+            background: rgba(198,65,122,0.07);
+            border: 1px solid rgba(198,65,122,0.3);
+            border-left: 3px solid var(--bloom);
+            padding: 0.8rem 1rem;
+            border-radius: 8px;
+            font-family: ui-monospace, monospace;
+            font-size: 0.8rem;
+            color: var(--bloom);
+            margin-top: 1.25rem;
+            white-space: pre-wrap;
+            word-break: break-word;
+        }
+        .response-label {
+            font-size: 0.72rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--muted);
+            margin: 1.5rem 0 0.6rem;
+        }
+{% endblock %}
+
+{% block content %}
+<div class="report-head">
+    <div class="eyebrow">Greenhouse tools · Beta</div>
+    <h1>Supplier Report</h1>
+    <p class="beta-note">Pulls live data from a supplier feed URL to include in a report.</p>
+</div>
+
+<div class="card">
+    <form method="post" action="/report">
+        <div class="form-group">
+            <label class="field-label" for="source_url">Supplier feed URL</label>
+            <input type="text" id="source_url" name="source_url" value="{{ source_url or '' }}" placeholder="https://supplier-feed.example.com/data">
+        </div>
+        <div class="form-group">
+            <label class="field-label" for="internal_token">Auth token (if the feed requires one)</label>
+            <input type="text" id="internal_token" name="internal_token" placeholder="optional">
+        </div>
+        <button type="submit" class="btn btn-primary">Generate report</button>
+    </form>
+
+    {% if error_msg %}
+    <div class="fetch-error">Fetch error: {{ error_msg }}</div>
+    {% endif %}
+
+    {% if content %}
+    <div class="response-label">Feed response</div>
+    <div class="data-block">{{ content }}</div>
+    {% endif %}
+</div>
+{% endblock %}

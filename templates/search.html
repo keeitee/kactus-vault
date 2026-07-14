@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+
+{% block title %}Backup Search — Kactus{% endblock %}
+
+{% block extra_css %}
+        .search-head { margin-bottom: 1.5rem; }
+        .search-form { display: flex; gap: 0.6rem; margin-top: 1rem; }
+        .search-form input[type="text"] { flex: 1; }
+        .beta-note { font-size: 0.85rem; color: var(--muted); margin-top: 0.5rem; }
+        .query-error {
+            background: rgba(198,65,122,0.07);
+            border: 1px solid rgba(198,65,122,0.3);
+            border-left: 3px solid var(--bloom);
+            padding: 0.8rem 1rem;
+            border-radius: 8px;
+            font-family: ui-monospace, monospace;
+            font-size: 0.8rem;
+            color: var(--bloom);
+            margin-top: 1.25rem;
+            white-space: pre-wrap;
+            word-break: break-word;
+        }
+        .results-wrap { margin-top: 1.5rem; }
+        .results-wrap td { font-family: ui-monospace, monospace; font-size: 0.82rem; word-break: break-all; }
+        .no-results { margin-top: 1.5rem; color: var(--muted); }
+{% endblock %}
+
+{% block content %}
+<div class="search-head">
+    <div class="eyebrow">Greenhouse tools · Beta</div>
+    <h1>Backup Search</h1>
+    <p class="beta-note">Search the legacy backup archive by label. Not yet reviewed for production use.</p>
+</div>
+
+<div class="card">
+    <form class="search-form" method="get" action="/search">
+        <input type="text" name="q" value="{{ query }}" placeholder="label contains…" autofocus>
+        <button type="submit" class="btn btn-primary">Search</button>
+    </form>
+
+    {% if error_msg %}
+    <div class="query-error">Query error: {{ error_msg }}</div>
+    {% endif %}
+
+    {% if results %}
+    <div class="results-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Label</th>
+                    <th>System</th>
+                    <th>Date</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for row in results %}
+                <tr>
+                    <td>{{ row[0] }}</td>
+                    <td>{{ row[1] }}</td>
+                    <td>{{ row[2] }}</td>
+                    <td>{{ row[3] }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% elif query and not error_msg %}
+    <p class="no-results">No backups match that label.</p>
+    {% endif %}
+</div>
+{% endblock %}

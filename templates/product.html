@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% set show_nav = true %}
+{% block title %}{{ product.name }} — The Kactus Shop{% endblock %}
+
+{% block extra_css %}
+        .pd { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: start; }
+        .pd .visual {
+            height: 340px; border-radius: 16px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 8rem;
+            background:
+                radial-gradient(circle at 30% 30%, rgba(131,153,127,0.25), transparent 60%),
+                linear-gradient(160deg, var(--sand-deep), var(--sand));
+            border: 1px solid var(--line-soft);
+        }
+        .pd .tag {
+            display: inline-block;
+            font-size: 0.66rem; letter-spacing: 0.1em; text-transform: uppercase;
+            font-weight: 600; color: var(--clay);
+            background: rgba(200,102,63,0.1);
+            padding: 0.25rem 0.6rem; border-radius: 20px; margin-bottom: 0.8rem;
+        }
+        .pd h1 { font-size: 2.3rem; }
+        .pd .price { font-family: var(--display); font-weight: 600; font-size: 1.9rem; margin: 0.6rem 0 1rem; }
+        .pd .desc { color: var(--agave-soft); margin-bottom: 1.5rem; line-height: 1.7; }
+        .pd .meta { border-top: 1px dashed var(--line); padding-top: 1rem; margin-bottom: 1.5rem; }
+        .pd .meta .r { display: flex; justify-content: space-between; padding: 0.35rem 0; font-size: 0.9rem; }
+        .pd .meta .r .k { color: var(--muted); }
+        .back-link { display: inline-block; margin-bottom: 1.5rem; }
+        @media (max-width: 720px) { .pd { grid-template-columns: 1fr; } .pd .visual { height: 240px; font-size: 6rem; } }
+{% endblock %}
+
+{% block content %}
+<a class="back-link" href="/shop">&larr; Back to shop</a>
+
+<div class="pd">
+    <div class="visual">{{ product.emoji }}</div>
+    <div>
+        <span class="tag">{{ product.tag }}</span>
+        <h1>{{ product.name }}</h1>
+        <div class="price">${{ "%.2f"|format(product.price) }}</div>
+        <p class="desc">{{ product.blurb }} Grown in full desert sun and hardened off before it ships, so it arrives ready to thrive on a bright windowsill or shaded patio.</p>
+
+        <div class="meta">
+            <div class="r"><span class="k">Light</span><span>Bright, direct</span></div>
+            <div class="r"><span class="k">Water</span><span>Sparingly — let dry out</span></div>
+            <div class="r"><span class="k">Ships</span><span>Bare-root, 2–4 business days</span></div>
+        </div>
+
+        <form method="post" action="/cart/add/{{ product.id }}">
+            <button type="submit" class="btn btn-primary">Add to cart</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

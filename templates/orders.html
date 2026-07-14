@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+{% set show_nav = true %}
+
+{% block title %}Your Orders — The Kactus Shop{% endblock %}
+
+{% block extra_css %}
+        .hero {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 1.5rem;
+            margin-bottom: 2.25rem;
+            flex-wrap: wrap;
+        }
+        .hero .greeting { max-width: 36rem; }
+        .hero h1 .name { color: var(--clay); font-style: italic; font-weight: 400; }
+        .hero .sub { color: var(--muted); margin-top: 0.5rem; font-size: 1.02rem; }
+        .order-count {
+            font-family: var(--display);
+            font-weight: 900;
+            font-size: 3.4rem;
+            color: var(--agave);
+            line-height: 0.9;
+            text-align: right;
+            position: relative;
+        }
+        .order-count small {
+            display: block;
+            font-family: var(--body);
+            font-weight: 600;
+            font-size: 0.68rem;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--muted);
+            margin-top: 0.5rem;
+        }
+        .orders-card { padding: 0.5rem 0.75rem 0.35rem; }
+        .order-id { font-family: ui-monospace, monospace; font-weight: 600; font-size: 0.9rem; }
+        .total-cell { font-variant-numeric: tabular-nums; font-weight: 500; }
+        .cust-cell { font-weight: 500; }
+        .toolbar { display: flex; justify-content: flex-end; margin-top: 1.25rem; }
+        .empty-state { text-align: center; padding: 3rem 1rem; }
+        .empty-state .big { font-size: 2.5rem; margin-bottom: 0.75rem; }
+        .empty-state p { color: var(--muted); margin-bottom: 1.5rem; }
+{% endblock %}
+
+{% block content %}
+<div class="hero">
+    <div class="greeting">
+        <div class="eyebrow">Your account</div>
+        <h1>Your orders</h1>
+        <p class="sub">Your own order history, most recent first. Open one to see its full receipt.</p>
+    </div>
+    <div class="order-count">
+        {{ invoices|length }}
+        <small>{{ "Order" if invoices|length == 1 else "Orders" }}</small>
+    </div>
+</div>
+
+{% if invoices %}
+<div class="card orders-card">
+    <table>
+        <thead>
+            <tr>
+                <th>Order</th>
+                <th>Customer</th>
+                <th>Total</th>
+                <th>Placed</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for invoice in invoices %}
+            <tr>
+                <td><a class="order-id" href="{{ url_for('view_invoice', invoice_id=invoice['id']) }}">#{{ invoice['id'] }}</a></td>
+                <td class="cust-cell">{{ invoice['customer_name'] }}</td>
+                <td class="total-cell">${{ "%.2f"|format(invoice['amount']) }}</td>
+                <td>{{ invoice['date'] }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% else %}
+<div class="card empty-state">
+    <div class="big">🧾</div>
+    <p>No orders yet. Once you check out, your order will show up here.</p>
+    <a href="/shop" class="btn btn-primary">Browse the shop</a>
+</div>
+{% endif %}
+
+<div class="toolbar" style="display:flex; gap:0.75rem; justify-content:flex-end;">
+    <a href="/shop" class="btn btn-primary">Browse the shop</a>
+    <a href="/logout" class="btn btn-ghost">Log out</a>
+</div>
+{% endblock %}

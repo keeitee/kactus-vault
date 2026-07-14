@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+
+{% block title %}Order #{{ invoice['id'] }} — Kactus{% endblock %}
+
+{% block extra_css %}
+        .receipt { max-width: 42rem; }
+        .receipt-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            padding-bottom: 1.35rem;
+            border-bottom: 2px solid var(--line);
+            margin-bottom: 1.35rem;
+        }
+        .receipt-head h2 { font-size: 1.7rem; margin-bottom: 0.25rem; }
+        .receipt-head .num { font-family: ui-monospace, monospace; color: var(--muted); font-size: 0.85rem; letter-spacing: 0.05em; }
+        .receipt-total {
+            font-family: var(--display);
+            font-weight: 900;
+            font-size: 2.2rem;
+            color: var(--agave);
+            font-variant-numeric: tabular-nums;
+            white-space: nowrap;
+        }
+        .receipt-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.6rem 0;
+            font-size: 0.96rem;
+            border-bottom: 1px dotted var(--line-soft);
+        }
+        .receipt-row:last-of-type { border-bottom: none; }
+        .receipt-row .k { color: var(--muted); }
+        .receipt-row .v { font-weight: 500; }
+        .receipt-notes {
+            margin-top: 1.5rem;
+            padding-top: 1.35rem;
+            border-top: 1px dashed var(--line);
+        }
+        .receipt-notes .k {
+            font-size: 0.72rem;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--muted);
+            margin-bottom: 0.65rem;
+        }
+        .notes-body {
+            font-family: ui-monospace, 'SF Mono', monospace;
+            background: var(--sand);
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            padding: 1rem 1.1rem;
+            font-size: 0.85rem;
+            white-space: pre-wrap;
+            word-break: break-word;
+            line-height: 1.7;
+            color: var(--agave-soft);
+        }
+        .back-link { display: inline-flex; align-items: center; gap: 0.4rem; margin-top: 1.5rem; font-weight: 500; }
+{% endblock %}
+
+{% block content %}
+<div class="eyebrow">Order receipt</div>
+
+<div class="card receipt">
+    <div class="receipt-head">
+        <div>
+            <h2>{{ invoice['customer_name'] }}</h2>
+            <span class="num">Order #{{ invoice['id'] }}</span>
+        </div>
+        <div class="receipt-total">${{ "%.2f"|format(invoice['amount']) }}</div>
+    </div>
+
+    <div class="receipt-row"><span class="k">Order number</span><span class="v mono">#{{ invoice['id'] }}</span></div>
+    <div class="receipt-row"><span class="k">Placed on</span><span class="v">{{ invoice['date'] }}</span></div>
+    <div class="receipt-row"><span class="k">Order total</span><span class="v">${{ "%.2f"|format(invoice['amount']) }}</span></div>
+
+    {% if invoice['notes'] %}
+    <div class="receipt-notes">
+        <div class="k">Order notes</div>
+        <div class="notes-body">{{ invoice['notes'] }}</div>
+    </div>
+    {% endif %}
+</div>
+
+<a class="back-link" href="{{ url_for('dashboard') }}">&larr; Back to your orders</a>
+{% endblock %}

@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block title %}Sign Up — Kactus{% endblock %}
+
+{% block extra_css %}
+        .auth-wrap { max-width: 27rem; margin: 1.5rem auto 0; }
+        .auth-wrap .eyebrow { justify-content: center; }
+        .auth-wrap .eyebrow::before { display: none; }
+        .auth-wrap h1 { text-align: center; font-size: 2.1rem; margin-bottom: 1.9rem; }
+        .form-group { margin-bottom: 1.15rem; }
+        .auth-error {
+            background: rgba(198,65,122,0.08);
+            border: 1px solid rgba(198,65,122,0.3);
+            color: var(--bloom);
+            padding: 0.75rem 0.95rem;
+            border-radius: 10px;
+            font-size: 0.88rem;
+            margin-bottom: 1.35rem;
+        }
+        .auth-submit { width: 100%; margin-top: 0.6rem; }
+        .auth-alt { text-align: center; margin-top: 1.35rem; font-size: 0.9rem; color: var(--muted); }
+{% endblock %}
+
+{% block content %}
+<div class="auth-wrap">
+    <div class="eyebrow">Join the nursery</div>
+    <h1>Create your account</h1>
+    <div class="card">
+        {% if error %}
+        <div class="auth-error">{{ error }}</div>
+        {% endif %}
+        <form method="post" action="/signup">
+            <div class="form-group">
+                <label class="field-label" for="username">Username</label>
+                <input type="text" id="username" name="username" required autofocus>
+            </div>
+            <div class="form-group">
+                <label class="field-label" for="password">Password</label>
+                <input type="password" id="password" name="password" required>
+            </div>
+            <button type="submit" class="btn btn-primary auth-submit">Sign up</button>
+        </form>
+    </div>
+    <p class="auth-alt">Already have an account? <a href="/login">Log in</a></p>
+</div>
+{% endblock %}
